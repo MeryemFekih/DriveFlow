@@ -1,0 +1,78 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Reserve {{ car.brand }} {{ car.model }}{% endblock %}
+
+{% block body %}
+<div class="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 px-6 py-4">
+            <h1 class="text-2xl font-bold text-white">Reserve a Car</h1>
+            <p class="text-indigo-100 text-sm">{{ car.brand }} {{ car.model }} - {{ car.year }}</p>
+        </div>
+
+        <div class="p-6">
+            {{ form_start(form, {'attr': {'class': 'space-y-6', 'id': 'reservation-form'}}) }}
+                <div>
+                    {{ form_label(form.startDate, 'Start Date', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.startDate, {'attr': {'class': 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm datepicker', 'id': 'start-date'}}) }}
+                    {{ form_errors(form.startDate) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.endDate, 'End Date', {'label_attr': {'class': 'block text-sm font-medium text-gray-700 mb-1'}}) }}
+                    {{ form_widget(form.endDate, {'attr': {'class': 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm datepicker', 'id': 'end-date'}}) }}
+                    {{ form_errors(form.endDate) }}
+                </div>
+
+                <div class="pt-4 flex items-center justify-between border-t border-gray-200">
+                    <a href="{{ path('cars_show') }}" class="text-sm text-gray-600 hover:text-indigo-600 flex items-center">
+                        <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Back to list
+                    </a>
+                    <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Submit Request
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const carId = {{ car.id }};
+
+    fetch(`/car/${carId}/booked-dates`)
+        .then(response => response.json())
+        .then(ranges => {
+            const disabledRanges = ranges.map(range => ({
+                from: range.from,
+                to: range.to
+            }));
+
+            flatpickr('#start-date', {
+                minDate: 'today',
+                disable: disabledRanges,
+                dateFormat: 'Y-m-d',
+                onChange: function(selectedDates, dateStr, instance) {
+                    const endPicker = document.querySelector('#end-date')._flatpickr;
+                    if (endPicker) {
+                        endPicker.set('minDate', dateStr);
+                        if (endPicker.selectedDates[0] && endPicker.selectedDates[0] < new Date(dateStr)) {
+                            endPicker.clear();
+                        }
+                    }
+                }
+            });
+
+            flatpickr('#end-date', {
+                minDate: 'today',
+                disable: disabledRanges,
+                dateFormat: 'Y-m-d'
+            });
+        });
+});
+</script>
+{% endblock %}

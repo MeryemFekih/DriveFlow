@@ -1,0 +1,7 @@
+{% macro image(name, path, description) %}
+	<h2>
+		{{name|capitalize}}
+	</h2>
+	<img src="{{path}}" alt="{{name}}">
+	{{description}}
+{% endmacro %}

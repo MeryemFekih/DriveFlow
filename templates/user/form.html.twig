@@ -1,0 +1,62 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Create Account - Car Rental{% endblock %}
+
+{% block body %}
+    <div class="min-h-screen flex items-center justify-center bg-gray-100 py-12 px-4 sm:px-6 lg:px-8"
+         style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+                background-size: cover; background-position: center;">
+        
+        <div class="max-w-md w-full space-y-8 bg-white/90 backdrop-blur-sm p-10 rounded-xl shadow-2xl">
+            <div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Create an account
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Or
+                    <a href="{{ path('login') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                        sign in to existing account
+                    </a>
+                </p>
+            </div>
+
+            {{ form_start(form, {'attr': {'class': 'mt-8 space-y-6'}}) }}
+                <div class="space-y-4">
+                    {{ form_row(form.email, {
+                        'attr': {
+                            'class': 'appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm',
+                            'placeholder': 'Email address'
+                        },
+                        'label_attr': {'class': 'sr-only'}
+                    }) }}
+
+                    {{ form_row(form.password, {
+                        'attr': {
+                            'class': 'appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm',
+                            'placeholder': 'Password'
+                        },
+                        'label_attr': {'class': 'sr-only'}
+                    }) }}
+                </div>
+
+                <div>
+                    <button type="submit"
+                            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <svg class="h-5 w-5 text-indigo-500 group-hover:text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        Register
+                    </button>
+                </div>
+            {{ form_end(form) }}
+
+            <div class="text-sm text-center">
+                <a href="{{ path('home') }}" class="font-medium text-indigo-600 hover:text-indigo-500">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %} 
